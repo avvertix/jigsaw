@@ -98,7 +98,13 @@ class CollectionDataLoader
         $file = $this->filesystem->getFile($item->getSource(), $item->getFilename() . '.' . $item->getExtension());
 
         if ($file) {
-            $item->setContent($this->getHandler($file)->getItemContent($file));
+            $handler = $this->getHandler($file);
+            $item->setContent($handler->getItemContent($file));
+
+            // Set raw content for markdown items
+            if (method_exists($handler, 'getItemRawContent')) {
+                $item->setRawContent($handler->getItemRawContent($file));
+            }
         }
 
         return $item;

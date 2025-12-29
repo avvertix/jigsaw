@@ -29,4 +29,9 @@ class MarkdownCollectionItemHandler
             return $this->parser->parseMarkdown($file->getContents());
         };
     }
+
+    public function getItemRawContent($file)
+    {
+        return $this->parser->extractContent($file->getContents());
+    }
 }

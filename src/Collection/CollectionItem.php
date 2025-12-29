@@ -10,6 +10,8 @@ class CollectionItem extends PageVariable
 
     private $_content;
 
+    private $_raw_content;
+
     public static function build(Collection $collection, $data)
     {
         $item = new static($data);
@@ -56,6 +58,16 @@ class CollectionItem extends PageVariable
         return is_callable($this->_content) ?
             call_user_func($this->_content) :
             $this->_content;
+    }
+
+    public function setRawContent($rawContent)
+    {
+        $this->_raw_content = $rawContent;
+    }
+
+    public function getRawContent()
+    {
+        return $this->_raw_content;
     }
 
     public function __toString()
